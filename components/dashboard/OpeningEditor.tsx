@@ -118,6 +118,15 @@ export default function OpeningEditor({ c, up, connected }: { c: Wedding; up: Up
         </Grid>
       </Card>
 
+      <Card title="Wax seal" aside={
+        <button className="db-btn db-btn-ghost" disabled={o.seal === defaultWedding.opening.seal}
+          onClick={() => set({ seal: defaultWedding.opening.seal })}>Use original seal</button>
+      }>
+        <PhotoPicker label="Seal picture" value={o.seal ?? ""} enabled={connected} keepPng maxEdge={800} library={false}
+          onChange={(v) => set({ seal: v })}
+          hint="A square PNG with a transparent background works best; it cracks in two when tapped. Remove it to use the drawn seal in the envelope colors." />
+      </Card>
+
       <Card title="Envelope colors" aside={
         <button className="db-btn db-btn-ghost" disabled={!Object.keys(o.colors ?? {}).length}
           onClick={() => window.confirm("Go back to the original envelope colors?") && set({ colors: {} })}>Reset</button>
